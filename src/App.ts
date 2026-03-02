@@ -264,6 +264,7 @@ export class App {
       pizzintIndicator: null,
       countryBriefPage: null,
       countryTimeline: null,
+      unifiedNewsFeedPanel: null,
       positivePanel: null,
       countersPanel: null,
       progressPanel: null,

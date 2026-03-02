@@ -4,6 +4,7 @@ import type { TheaterPostureSummary } from '@/services/military-surge';
 import {
   MapContainer,
   NewsPanel,
+  UnifiedNewsFeedPanel,
   MarketPanel,
   HeatmapPanel,
   CommoditiesPanel,
@@ -358,6 +359,18 @@ export class PanelLayoutManager implements AppModule {
 
     this.ctx.map.initEscalationGetters();
     this.ctx.currentTimeRange = this.ctx.map.getTimeRange();
+
+    // Unified News Feed Panel - consolidates all regional feeds
+    if (SITE_VARIANT === 'full') {
+      const unifiedNewsFeedPanel = new UnifiedNewsFeedPanel();
+      unifiedNewsFeedPanel.setRelatedAssetHandlers({
+        onRelatedAssetClick: (asset) => this.handleRelatedAssetClick(asset),
+        onRelatedAssetsFocus: (assets, originLabel) => this.handleRelatedAssetsFocus(assets, originLabel),
+        onRelatedAssetsClear: () => this.handleRelatedAssetsClear(),
+      });
+      this.ctx.unifiedNewsFeedPanel = unifiedNewsFeedPanel;
+      this.ctx.panels['unified-news-feed'] = unifiedNewsFeedPanel;
+    }
 
     const politicsPanel = new NewsPanel('politics', t('panels.politics'));
     this.attachRelatedAssetHandlers(politicsPanel);

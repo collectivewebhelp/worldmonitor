@@ -524,8 +524,21 @@ export class DataLoaderManager implements AppModule {
     return labels[range];
   }
 
+  // Regional categories that are consolidated into the unified feed
+  private static readonly UNIFIED_FEED_CATEGORIES = new Set([
+    'politics', 'us', 'europe', 'middleeast', 'africa', 'latam', 'asia', 'gov'
+  ]);
+
   renderNewsForCategory(category: string, items: NewsItem[]): void {
     this.ctx.newsByCategory[category] = items;
+
+    // Route regional feeds to unified panel
+    if (DataLoaderManager.UNIFIED_FEED_CATEGORIES.has(category) && this.ctx.unifiedNewsFeedPanel) {
+      const filteredItems = this.filterItemsByTimeRange(items);
+      this.ctx.unifiedNewsFeedPanel.setRegionNews(category, filteredItems);
+    }
+
+    // Also render to individual panel if it exists (for backward compatibility)
     const panel = this.ctx.newsPanels[category];
     if (!panel) return;
     const filteredItems = this.filterItemsByTimeRange(items);

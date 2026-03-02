@@ -16431,3 +16431,84 @@ body.has-breaking-alert .panels-grid {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ==========================================================================
+   Unified News Feed Panel
+   ========================================================================== */
+
+.unified-feed-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 10px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.unified-feed-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.unified-feed-tab {
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.unified-feed-tab:hover {
+  color: var(--text);
+  background: var(--overlay-subtle);
+}
+
+.unified-feed-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+
+.unified-feed-live-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  margin-left: 8px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--success);
+  color: var(--bg);
+  border-radius: 3px;
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+.unified-feed-live-badge.stale {
+  background: var(--warning);
+  animation: none;
+}
+
+.unified-feed-live-badge.error {
+  background: var(--danger);
+  animation: none;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.unified-feed-last-update {
+  margin-left: 8px;
+  font-size: 10px;
+  color: var(--text-dim);
+  font-weight: 400;
+}

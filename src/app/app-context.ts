@@ -16,6 +16,7 @@ import type { UnifiedSettings } from '@/components/UnifiedSettings';
 import type { MobileWarningModal, PizzIntIndicator } from '@/components';
 import type { ParsedMapUrlState } from '@/utils';
 import type { PositiveNewsFeedPanel } from '@/components/PositiveNewsFeedPanel';
+import type { UnifiedNewsFeedPanel } from '@/components/UnifiedNewsFeedPanel';
 import type { CountersPanel } from '@/components/CountersPanel';
 import type { ProgressChartsPanel } from '@/components/ProgressChartsPanel';
 import type { BreakthroughsTickerPanel } from '@/components/BreakthroughsTickerPanel';
@@ -106,6 +107,9 @@ export interface AppContext {
   pizzintIndicator: PizzIntIndicator | null;
   countryBriefPage: CountryBriefPanel | null;
   countryTimeline: CountryTimeline | null;
+
+  // Unified News Feed Panel (consolidates regional feeds)
+  unifiedNewsFeedPanel: UnifiedNewsFeedPanel | null;
 
   // Happy variant state
   positivePanel: PositiveNewsFeedPanel | null;

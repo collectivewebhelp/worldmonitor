@@ -207,6 +207,10 @@
     "cii": "Country Instability",
     "strategicRisk": "Strategic Risk Overview",
     "intel": "Intel Feed",
+    "unifiedFeed": {
+      "title": "News Feed",
+      "allRegions": "All"
+    },
     "gdeltIntel": "Live Intelligence",
     "cascade": "Infrastructure Cascade",
     "politics": "World News",
